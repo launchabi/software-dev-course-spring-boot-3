@@ -5,6 +5,7 @@ import com.example.springBoot2.repositories.BookRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/books")
@@ -13,5 +14,26 @@ public class BookController {
 
     public BookController(BookRepository bookRepository){
         this.bookRepository = bookRepository;
+    }
+
+    @GetMapping
+    public List<Book> getAllItems() {
+        return bookRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Book> getItem(@PathVariable int id) {
+        return bookRepository.findById(id);
+    }
+
+    @PostMapping
+    public Book addItem(@RequestBody Book book) {
+        return bookRepository.save(book);
+    }
+
+
+    @DeleteMapping("/{id}")
+    public void deleteItem(@PathVariable int id) {
+        bookRepository.deleteById(id);
     }
 }
